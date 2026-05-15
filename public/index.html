@@ -14,11 +14,12 @@
          Datos oficiales de la Policía Nacional de Colombia · <span id="periodo-texto">2019-2023</span></p>
     </section>
 
-    <!-- Fila de KPI cards (Fase 4) -->
+    <!-- KPI Row -->
     <section class="kpi-row" id="kpi-row" aria-label="Indicadores nacionales">
       <div class="kpi-card">
         <span class="kpi-label">Tasa nacional <small>(x100k hab)</small></span>
         <strong class="kpi-value" id="kpi-tasa-nac">—</strong>
+        <span class="kpi-delta" id="kpi-tasa-delta"></span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">Depto. mayor actividad</span>
@@ -31,6 +32,7 @@
       <div class="kpi-card">
         <span class="kpi-label">Total delitos <span id="kpi-year-label">2023</span></span>
         <strong class="kpi-value" id="kpi-total">—</strong>
+        <span class="kpi-delta" id="kpi-total-delta"></span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">Municipios con datos</span>
@@ -57,10 +59,33 @@
             </select>
           </div>
         </div>
+
+        <!-- Filtro por tipo de delito -->
+        <div class="tipo-filter" id="tipo-filter" role="group" aria-label="Filtrar por tipo de delito">
+          <button class="tipo-btn active" data-tipo="total">Total</button>
+          <button class="tipo-btn" data-tipo="hurto">Hurto</button>
+          <button class="tipo-btn" data-tipo="lesiones">Lesiones</button>
+          <button class="tipo-btn" data-tipo="delitos_sexuales">Del. sexuales</button>
+          <button class="tipo-btn" data-tipo="viol_intrafamiliar">Viol. intrafamiliar</button>
+          <button class="tipo-btn" data-tipo="amenazas">Amenazas</button>
+        </div>
+
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" id="breadcrumb" aria-label="Ubicación actual">
+          <span class="bc-item" aria-current="page">Colombia</span>
+        </nav>
+
         <div class="chart-holder" id="map-chart" style="min-height:560px; margin-bottom:130px;"></div>
       </article>
 
       <aside class="info-panel">
+        <!-- Búsqueda -->
+        <div class="search-wrapper" role="search">
+          <input type="search" id="dept-search" class="dept-search"
+                 placeholder="Buscar departamento…" aria-label="Buscar departamento" autocomplete="off">
+          <div class="search-results" id="search-results" role="listbox" aria-label="Resultados de búsqueda"></div>
+        </div>
+
         <div class="panel" id="country-info">
           <h3>Selección</h3>
           <strong>Haz clic en un departamento para explorar sus municipios</strong>
@@ -68,8 +93,8 @@
         </div>
 
         <div class="panel" id="legend-panel">
-          <h3>Leyenda — tasa x 100.000 hab</h3>
-          <div class="legend" id="legend-items"><!-- generado por JS --></div>
+          <h3>Leyenda — <span id="legend-tipo-label">tasa x 100.000 hab</span></h3>
+          <div class="legend" id="legend-items"></div>
           <button class="reset-btn" id="reset-zoom" aria-label="Reiniciar vista del mapa">Reiniciar vista</button>
         </div>
 
@@ -89,15 +114,52 @@
       </aside>
     </section>
 
-    <!-- Gráficos adicionales (Fase 4) -->
+    <!-- Gráficos adicionales -->
     <section class="charts-grid" id="charts-grid">
       <div class="card">
-        <div class="card-title"><div><h2>Evolución temporal</h2><span id="evol-subtitle">Tendencia del departamento seleccionado (2019-2023)</span></div></div>
+        <div class="card-title">
+          <div>
+            <h2>Evolución temporal</h2>
+            <span id="evol-subtitle">Tendencia nacional (2019-2023)</span>
+          </div>
+          <button class="compare-btn" id="compare-btn" aria-label="Comparar departamentos" style="display:none">
+            Comparar
+          </button>
+        </div>
         <div style="position:relative; height:220px;"><canvas id="evol-chart"></canvas></div>
       </div>
       <div class="card">
-        <div class="card-title"><div><h2>Desglose por tipo de delito</h2><span>Distribución por categoría — año seleccionado</span></div></div>
+        <div class="card-title">
+          <div>
+            <h2>Desglose por tipo de delito</h2>
+            <span>Distribución por categoría — año seleccionado</span>
+          </div>
+        </div>
         <div style="position:relative; height:220px;"><canvas id="tipo-chart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Tabla de datos ordenable -->
+    <section class="card" id="tabla-section">
+      <div class="card-title">
+        <div>
+          <h2>Tabla de datos</h2>
+          <span id="tabla-subtitle">Todos los departamentos · 2023</span>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table" id="data-table" aria-label="Datos de criminalidad por departamento">
+          <thead>
+            <tr>
+              <th data-col="nombre" class="sortable">Departamento <span class="sort-icon"></span></th>
+              <th data-col="tasa_x100k" class="sortable sorted-desc">Tasa x100k <span class="sort-icon">▼</span></th>
+              <th data-col="total" class="sortable">Total delitos <span class="sort-icon"></span></th>
+              <th data-col="delta" class="sortable">Variación <span class="sort-icon"></span></th>
+              <th data-col="tipo_max">Delito más frecuente</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body"></tbody>
+        </table>
       </div>
     </section>
 

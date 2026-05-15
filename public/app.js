@@ -1,6 +1,9 @@
 // ─── Estado global ────────────────────────────────────────────────────────────
 const state = {
   year: 2023,
+  crimeType: 'total',
+  comparingMode: false,
+  comparingDept: null,
   deptData: [],
   munData: {},
   geoCache: {},
@@ -8,16 +11,19 @@ const state = {
   selectedDept: null,
   deptMap: {},
   charts: {},
+  sortCol: 'tasa_x100k',
+  sortAsc: false,
 }
 
 const TIPOS_LABEL = {
+  total: 'Total delitos',
   hurto: 'Hurto',
   lesiones: 'Lesiones',
   delitos_sexuales: 'Delitos sexuales',
   viol_intrafamiliar: 'Violencia intrafamiliar',
   amenazas: 'Amenazas',
 }
-const TIPOS = Object.keys(TIPOS_LABEL)
+const TIPOS = ['hurto', 'lesiones', 'delitos_sexuales', 'viol_intrafamiliar', 'amenazas']
 const TIPOS_COLORS = ['#4e79a7','#f28e2b','#e15759','#76b7b2','#59a14f']
 const DEPT_COLORS  = ['#ffffb2','#fecc5c','#fd8d3c','#f03b20','#bd0026']
 const MUN_COLORS   = ['#edf8e9','#bae4b3','#74c476','#31a354','#006d2c']
@@ -55,21 +61,40 @@ svg.call(zoom)
 
 const tooltip = d3.select('#tooltip')
 
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+function getDeptValue(d) {
+  const yr = d.años?.[state.year]
+  if (!yr) return 0
+  if (state.crimeType === 'total') return yr.tasa_x100k ?? 0
+  return d.poblacion ? Math.round((yr[state.crimeType] || 0) / d.poblacion * 100000 * 10) / 10 : 0
+}
+
+function animateCount(el, target, formatter, duration = 700) {
+  const start = performance.now()
+  const from = 0
+  function tick(now) {
+    const t = Math.min((now - start) / duration, 1)
+    const eased = 1 - Math.pow(1 - t, 3)
+    el.textContent = formatter(from + (target - from) * eased)
+    if (t < 1) requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+}
+
 // ─── Escalas de color ─────────────────────────────────────────────────────────
 let deptColorScale = d3.scaleQuantile().domain([0]).range(DEPT_COLORS)
 let munColorScale  = d3.scaleQuantile().domain([0]).range(MUN_COLORS)
 
 function buildDeptColorScale() {
-  const tasas = state.deptData
-    .map(d => d.años?.[state.year]?.tasa_x100k ?? 0)
-    .filter(v => v > 0)
-  deptColorScale = d3.scaleQuantile().domain(tasas.length ? tasas : [0]).range(DEPT_COLORS)
+  const values = state.deptData.map(getDeptValue).filter(v => v > 0)
+  deptColorScale = d3.scaleQuantile().domain(values.length ? values : [0]).range(DEPT_COLORS)
 }
 
 function buildLegend() {
   const breaks = deptColorScale.quantiles()
-  const el = document.getElementById('legend-items')
-  el.innerHTML = DEPT_COLORS.map((color, i) => {
+  const tipoLabel = state.crimeType === 'total' ? 'tasa x 100.000 hab' : TIPOS_LABEL[state.crimeType] + ' x 100k'
+  document.getElementById('legend-tipo-label').textContent = tipoLabel
+  document.getElementById('legend-items').innerHTML = DEPT_COLORS.map((color, i) => {
     const lo = i === 0 ? '0' : Math.round(breaks[i - 1]).toString()
     const hi = i < breaks.length ? Math.round(breaks[i]).toString() : '+'
     return `<div class="legend-item">
@@ -80,43 +105,64 @@ function buildLegend() {
 }
 
 // ─── KPIs ─────────────────────────────────────────────────────────────────────
-function updateKPIs() {
-  let totalDelitos = 0
-  let totalPob = 0
+function setDelta(id, current, prev) {
+  const el = document.getElementById(id)
+  if (!el || !prev || prev === 0) { if (el) el.textContent = ''; return }
+  const pct = (current - prev) / prev * 100
+  el.textContent = (pct > 0 ? '▲ ' : '▼ ') + Math.abs(pct).toFixed(1) + '% vs ' + (state.year - 1)
+  el.className = 'kpi-delta ' + (pct > 0 ? 'kpi-delta-up' : 'kpi-delta-down')
+}
+
+function updateKPIs(animate = false) {
+  const year = state.year
+  const prevYear = year - 1
+  let total = 0, totalPrev = 0, pob = 0
   let maxTasa = -Infinity, maxNombre = '—'
   let minTasa = Infinity,  minNombre = '—'
   let munCount = 0
 
   for (const d of state.deptData) {
-    const yr = d.años?.[state.year]
-    if (!yr) continue
-    totalDelitos += yr.total || 0
-    totalPob     += d.poblacion || 0
-    if (yr.tasa_x100k > maxTasa) { maxTasa = yr.tasa_x100k; maxNombre = d.nombre }
-    if (yr.tasa_x100k > 0 && yr.tasa_x100k < minTasa) { minTasa = yr.tasa_x100k; minNombre = d.nombre }
+    const yr = d.años?.[year]
+    const prev = d.años?.[prevYear]
+    if (yr) {
+      total += yr.total || 0
+      pob   += d.poblacion || 0
+      if (yr.tasa_x100k > maxTasa) { maxTasa = yr.tasa_x100k; maxNombre = d.nombre }
+      if (yr.tasa_x100k > 0 && yr.tasa_x100k < minTasa) { minTasa = yr.tasa_x100k; minNombre = d.nombre }
+    }
+    if (prev) totalPrev += prev.total || 0
   }
 
-  for (const muns of Object.values(state.munData)) {
-    munCount += Object.keys(muns).length
+  for (const muns of Object.values(state.munData)) munCount += Object.keys(muns).length
+
+  const tasa    = pob > 0 ? Math.round((total / pob) * 100000 * 10) / 10 : 0
+  const tasaPrev = pob > 0 ? Math.round((totalPrev / pob) * 100000 * 10) / 10 : 0
+
+  const kpiTasa  = document.getElementById('kpi-tasa-nac')
+  const kpiTotal = document.getElementById('kpi-total')
+
+  if (animate) {
+    animateCount(kpiTasa,  tasa,  v => v.toFixed(1) + ' x100k')
+    animateCount(kpiTotal, total, v => Math.round(v).toLocaleString('es-CO'))
+  } else {
+    kpiTasa.textContent  = tasa.toLocaleString('es-CO') + ' x100k'
+    kpiTotal.textContent = total.toLocaleString('es-CO')
   }
 
-  const tasaNac = totalPob > 0 ? Math.round((totalDelitos / totalPob) * 100000 * 10) / 10 : 0
+  document.getElementById('kpi-max-dpto').textContent   = maxNombre
+  document.getElementById('kpi-min-dpto').textContent   = minNombre
+  document.getElementById('kpi-mun').textContent        = munCount.toLocaleString('es-CO')
+  document.getElementById('kpi-year-label').textContent = year
+  document.getElementById('stats-year').textContent     = year
 
-  document.getElementById('kpi-tasa-nac').textContent  = tasaNac.toLocaleString('es-CO') + ' x100k'
-  document.getElementById('kpi-max-dpto').textContent  = maxNombre
-  document.getElementById('kpi-min-dpto').textContent  = minNombre
-  document.getElementById('kpi-total').textContent     = totalDelitos.toLocaleString('es-CO')
-  document.getElementById('kpi-mun').textContent       = munCount.toLocaleString('es-CO')
-  document.getElementById('kpi-year-label').textContent = state.year
-  document.getElementById('stats-year').textContent    = state.year
+  setDelta('kpi-tasa-delta',  tasa,  tasaPrev)
+  setDelta('kpi-total-delta', total, totalPrev)
 }
 
 function updateStats() {
   const tasas = state.deptData
     .map(d => d.años?.[state.year]?.tasa_x100k ?? 0)
-    .filter(v => v > 0)
-    .sort((a, b) => a - b)
-
+    .filter(v => v > 0).sort((a, b) => a - b)
   document.getElementById('max-crime').textContent    = tasas.length ? tasas[tasas.length - 1].toLocaleString('es-CO') : '—'
   document.getElementById('min-crime').textContent    = tasas.length ? tasas[0].toLocaleString('es-CO') : '—'
   document.getElementById('median-crime').textContent = tasas.length ? d3.median(tasas).toFixed(1) : '—'
@@ -130,21 +176,23 @@ function drawDepartments() {
     .attr('class', 'dept-path')
     .attr('d', path)
     .attr('fill', d => {
-      const tasa = state.deptMap[d.properties.codigo]?.años?.[state.year]?.tasa_x100k ?? 0
-      return tasa > 0 ? deptColorScale(tasa) : '#cccccc'
+      const v = getDeptValue(state.deptMap[d.properties.codigo] ?? {})
+      return v > 0 ? deptColorScale(v) : '#cccccc'
     })
     .attr('stroke', '#1a2a3b')
     .attr('stroke-width', 0.7)
     .style('cursor', 'pointer')
     .on('mouseenter', function(ev, d) {
       d3.select(this).attr('stroke-width', 2).raise()
-      const obj = state.deptMap[d.properties.codigo]
-      const tasa  = obj?.años?.[state.year]?.tasa_x100k ?? '—'
-      const total = obj?.años?.[state.year]?.total?.toLocaleString('es-CO') ?? '—'
+      const obj  = state.deptMap[d.properties.codigo]
+      const yr   = obj?.años?.[state.year]
+      const tasa = yr?.tasa_x100k ?? '—'
+      const tot  = yr?.total?.toLocaleString('es-CO') ?? '—'
+      const hint = state.comparingMode ? '<br><em style="color:#fd8d3c">Click para comparar</em>' : ''
       tooltip
         .style('left', `${ev.clientX + 14}px`)
         .style('top',  `${ev.clientY - 28}px`)
-        .html(`<strong>${d.properties.nombre}</strong><br>Tasa: ${tasa} x100k<br>Total: ${total}`)
+        .html(`<strong>${d.properties.nombre}</strong><br>Tasa: ${tasa} x100k<br>Total: ${tot}${hint}`)
         .classed('visible', true)
     })
     .on('mousemove', function(ev) {
@@ -155,23 +203,54 @@ function drawDepartments() {
       d3.select(this).attr('stroke-width', isSel ? 2 : 0.7)
       tooltip.classed('visible', false)
     })
-    .on('click', function(ev, d) {
-      selectDepartment(d)
-    })
+    .on('click', function(ev, d) { selectDepartment(d) })
 }
 
 function redrawDeptColors() {
   mapGroup.selectAll('path.dept-path')
+    .transition().duration(400)
     .attr('fill', d => {
-      const tasa = state.deptMap[d.properties.codigo]?.años?.[state.year]?.tasa_x100k ?? 0
-      return tasa > 0 ? deptColorScale(tasa) : '#cccccc'
+      const v = getDeptValue(state.deptMap[d.properties.codigo] ?? {})
+      return v > 0 ? deptColorScale(v) : '#cccccc'
     })
+}
+
+// ─── Breadcrumb ───────────────────────────────────────────────────────────────
+function updateBreadcrumb() {
+  const bc = document.getElementById('breadcrumb')
+  if (!state.selectedDept) {
+    bc.innerHTML = '<span class="bc-item" aria-current="page">Colombia</span>'
+  } else {
+    const comp = state.comparingDept
+      ? ` <span class="bc-sep">·</span> <span class="bc-item" style="color:#fd8d3c">${state.comparingDept.nombre}</span>`
+      : ''
+    bc.innerHTML = `
+      <button class="bc-link" onclick="resetView()">Colombia</button>
+      <span class="bc-sep">›</span>
+      <span class="bc-item" aria-current="page">${state.selectedDept.nombre}</span>${comp}`
+  }
 }
 
 // ─── Drill-down a municipios ──────────────────────────────────────────────────
 async function selectDepartment(feature) {
   const { codigo, nombre } = feature.properties
-  state.selectedDept = { codigo, nombre }
+
+  // Modo comparación: second click sets comparingDept, no zoom
+  if (state.comparingMode) {
+    if (codigo === state.selectedDept?.codigo) return
+    state.comparingDept  = { codigo, nombre }
+    state.comparingMode  = false
+    updateCompareBtn()
+    updateBreadcrumb()
+    updateEvolChart(state.selectedDept.codigo)
+    return
+  }
+
+  // Nueva selección normal
+  state.selectedDept  = { codigo, nombre }
+  state.comparingDept = null
+  state.comparingMode = false
+  updateCompareBtn()
 
   const bounds = path.bounds(feature)
   const dx = bounds[1][0] - bounds[0][0]
@@ -189,7 +268,7 @@ async function selectDepartment(feature) {
 
   document.getElementById('map-title').textContent    = nombre
   document.getElementById('map-subtitle').textContent = 'Mapa de municipios — haz clic en otro departamento o "Reiniciar vista"'
-
+  updateBreadcrumb()
   updateInfoPanel(codigo, nombre)
   updateEvolChart(codigo)
   updateTipoChart(codigo)
@@ -208,11 +287,10 @@ async function selectDepartment(feature) {
 }
 
 function drawMunicipalities(codigo) {
-  const geo = state.geoCache[codigo]
+  const geo    = state.geoCache[codigo]
   if (!geo) return
-
   const munDpto = state.munData[codigo] || {}
-  const totals = geo.features
+  const totals  = geo.features
     .map(f => munDpto[f.properties.codigo]?.[state.year]?.total ?? 0)
     .filter(v => v > 0)
   munColorScale = d3.scaleQuantile().domain(totals.length ? totals : [0]).range(MUN_COLORS)
@@ -224,12 +302,13 @@ function drawMunicipalities(codigo) {
     .attr('class', 'mun-path')
     .attr('d', path)
     .attr('fill', d => {
-      const total = munDpto[d.properties.codigo]?.[state.year]?.total ?? 0
-      return total > 0 ? munColorScale(total) : '#e0e0e0'
+      const val = state.crimeType === 'total'
+        ? munDpto[d.properties.codigo]?.[state.year]?.total ?? 0
+        : munDpto[d.properties.codigo]?.[state.year]?.[state.crimeType] ?? 0
+      return val > 0 ? munColorScale(val) : '#e0e0e0'
     })
     .attr('stroke', '#0d1b2a')
     .attr('stroke-width', 0.4)
-    .style('cursor', 'default')
     .on('mouseenter', function(ev, d) {
       d3.select(this).attr('stroke-width', 1.5).raise()
       const data  = munDpto[d.properties.codigo]?.[state.year]
@@ -252,10 +331,12 @@ function drawMunicipalities(codigo) {
 function clearMunicipalities() {
   munGroup.selectAll('path.mun-path').remove()
   mapGroup.selectAll('path.dept-path').attr('opacity', 1)
-  state.selectedDept = null
+  state.selectedDept  = null
+  state.comparingDept = null
+  state.comparingMode = false
 }
 
-// ─── Panel de información ─────────────────────────────────────────────────────
+// ─── Panel info ───────────────────────────────────────────────────────────────
 function updateInfoPanel(codigo, nombre) {
   const yr = state.deptMap[codigo]?.años?.[state.year]
   if (!yr) {
@@ -281,7 +362,101 @@ function updateInfoPanel(codigo, nombre) {
     <p style="margin-top:10px;font-size:.75rem;color:var(--text-muted)">Haz clic en otro depto. o usa "Reiniciar vista".</p>`
 }
 
-// ─── Gráficos Chart.js ────────────────────────────────────────────────────────
+// ─── Comparador ───────────────────────────────────────────────────────────────
+function updateCompareBtn() {
+  const btn = document.getElementById('compare-btn')
+  if (!state.selectedDept) {
+    btn.style.display = 'none'
+    btn.classList.remove('comparing')
+    return
+  }
+  btn.style.display = 'inline-block'
+  if (state.comparingMode) {
+    btn.textContent = 'Cancelar modo'
+    btn.classList.add('comparing')
+  } else if (state.comparingDept) {
+    btn.textContent = 'Cancelar comparación'
+    btn.classList.add('comparing')
+  } else {
+    btn.textContent = 'Comparar'
+    btn.classList.remove('comparing')
+  }
+}
+
+document.getElementById('compare-btn').addEventListener('click', () => {
+  if (state.comparingMode) {
+    state.comparingMode = false
+    document.getElementById('map-subtitle').textContent =
+      'Mapa de municipios — haz clic en otro departamento o "Reiniciar vista"'
+  } else if (state.comparingDept) {
+    state.comparingDept = null
+    updateEvolChart(state.selectedDept?.codigo ?? null)
+    updateBreadcrumb()
+  } else {
+    state.comparingMode = true
+    document.getElementById('map-subtitle').textContent =
+      'Modo comparación — haz clic en otro departamento para comparar'
+  }
+  updateCompareBtn()
+})
+
+// ─── Búsqueda ─────────────────────────────────────────────────────────────────
+function initSearch() {
+  const input   = document.getElementById('dept-search')
+  const results = document.getElementById('search-results')
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase()
+    if (!q) { results.innerHTML = ''; results.classList.remove('open'); return }
+    const matches = state.deptGeo.filter(f =>
+      f.properties.nombre.toLowerCase().includes(q)
+    ).slice(0, 6)
+    results.innerHTML = matches.map(f =>
+      `<button class="search-result-item" data-codigo="${f.properties.codigo}">${f.properties.nombre}</button>`
+    ).join('')
+    results.classList.toggle('open', matches.length > 0)
+  })
+
+  results.addEventListener('click', ev => {
+    const btn = ev.target.closest('.search-result-item')
+    if (!btn) return
+    const feature = state.deptGeo.find(f => f.properties.codigo === btn.dataset.codigo)
+    if (feature) {
+      selectDepartment(feature)
+      input.value = feature.properties.nombre
+      results.innerHTML = ''
+      results.classList.remove('open')
+      input.blur()
+    }
+  })
+
+  document.addEventListener('click', ev => {
+    if (!ev.target.closest('.search-wrapper')) {
+      results.innerHTML = ''
+      results.classList.remove('open')
+    }
+  })
+}
+
+// ─── Filtro tipo de delito ────────────────────────────────────────────────────
+function initTipoFilter() {
+  document.getElementById('tipo-filter').addEventListener('click', ev => {
+    const btn = ev.target.closest('.tipo-btn')
+    if (!btn) return
+    document.querySelectorAll('.tipo-btn').forEach(b => b.classList.remove('active'))
+    btn.classList.add('active')
+    state.crimeType = btn.dataset.tipo
+    buildDeptColorScale()
+    buildLegend()
+    redrawDeptColors()
+    updateBarChart()
+    if (state.selectedDept && state.geoCache[state.selectedDept.codigo]) {
+      drawMunicipalities(state.selectedDept.codigo)
+    }
+  })
+}
+
+// ─── Gráficos ─────────────────────────────────────────────────────────────────
 const CHART_BASE = {
   responsive: true,
   maintainAspectRatio: false,
@@ -292,30 +467,32 @@ function updateBarChart() {
   let labels, data, titleText
 
   if (state.selectedDept) {
-    const muns = state.munData[state.selectedDept.codigo] || {}
-    const geoFeatures = state.geoCache[state.selectedDept.codigo]?.features ?? []
-    const nameMap = Object.fromEntries(geoFeatures.map(f => [f.properties.codigo, f.properties.nombre]))
+    const muns       = state.munData[state.selectedDept.codigo] || {}
+    const geoFeat    = state.geoCache[state.selectedDept.codigo]?.features ?? []
+    const nameMap    = Object.fromEntries(geoFeat.map(f => [f.properties.codigo, f.properties.nombre]))
     const sorted = Object.entries(muns)
-      .map(([code, años]) => ({ code, total: años[state.year]?.total ?? 0, nombre: nameMap[code] ?? code }))
-      .sort((a, b) => b.total - a.total)
-      .slice(0, 8)
+      .map(([code, años]) => {
+        const yr  = años[state.year] || {}
+        const val = state.crimeType === 'total' ? yr.total ?? 0 : yr[state.crimeType] ?? 0
+        return { val, nombre: nameMap[code] ?? code }
+      })
+      .sort((a, b) => b.val - a.val).slice(0, 8)
     labels    = sorted.map(x => x.nombre.length > 20 ? x.nombre.slice(0, 18) + '…' : x.nombre)
-    data      = sorted.map(x => x.total)
+    data      = sorted.map(x => x.val)
     titleText = `Top 8 municipios — ${state.selectedDept.nombre} ${state.year}`
   } else {
     const sorted = [...state.deptData]
-      .sort((a, b) => (b.años?.[state.year]?.tasa_x100k ?? 0) - (a.años?.[state.year]?.tasa_x100k ?? 0))
-      .slice(0, 8)
+      .sort((a, b) => getDeptValue(b) - getDeptValue(a)).slice(0, 8)
     labels    = sorted.map(d => d.nombre.length > 20 ? d.nombre.slice(0, 18) + '…' : d.nombre)
-    data      = sorted.map(d => d.años?.[state.year]?.tasa_x100k ?? 0)
-    titleText = `Top 8 departamentos — tasa x100k ${state.year}`
+    data      = sorted.map(getDeptValue)
+    titleText = `Top 8 — ${TIPOS_LABEL[state.crimeType]} ${state.year}`
   }
 
   document.getElementById('chart-title').textContent = titleText
 
   if (state.charts.bar) {
-    state.charts.bar.data.labels             = labels
-    state.charts.bar.data.datasets[0].data   = data
+    state.charts.bar.data.labels           = labels
+    state.charts.bar.data.datasets[0].data = data
     state.charts.bar.update()
     return
   }
@@ -324,67 +501,76 @@ function updateBarChart() {
     type: 'bar',
     data: {
       labels,
-      datasets: [{
-        label: 'Valor',
-        data,
-        backgroundColor: 'rgba(78,144,208,0.75)',
-        borderColor:     'rgba(78,144,208,1)',
-        borderWidth: 1,
-      }]
+      datasets: [{ label: 'Valor', data, backgroundColor: 'rgba(78,144,208,0.75)', borderColor: 'rgba(78,144,208,1)', borderWidth: 1 }]
     },
     options: {
       ...CHART_BASE,
       indexAxis: 'y',
-      scales: { x: { beginAtZero: true, ticks: { color: '#8ca0b3' } }, y: { ticks: { color: '#8ca0b3' } } },
+      scales: {
+        x: { beginAtZero: true, ticks: { color: '#8ca0b3' } },
+        y: { ticks: { color: '#8ca0b3' } },
+      },
     }
   })
 }
 
 function updateEvolChart(codigo) {
-  const YEARS = [2019, 2020, 2021, 2022, 2023]
-  let data, label, subtitle
+  const years = Object.keys(state.deptData[0]?.años ?? {}).sort().map(Number)
 
-  if (codigo) {
-    const d = state.deptMap[codigo]
-    data     = YEARS.map(y => d?.años?.[y]?.tasa_x100k ?? 0)
-    label    = d?.nombre ?? codigo
-    subtitle = `Tendencia ${d?.nombre ?? codigo} (2019-2023)`
-  } else {
-    data = YEARS.map(y => {
-      let tot = 0, pob = 0
-      for (const d of state.deptData) { tot += d.años?.[y]?.total ?? 0; pob += d.poblacion ?? 0 }
-      return pob > 0 ? Math.round((tot / pob) * 100000 * 10) / 10 : 0
-    })
-    label    = 'Nacional'
-    subtitle = 'Tendencia nacional (2019-2023)'
+  function series(cod) {
+    if (!cod) {
+      return years.map(y => {
+        let tot = 0, pob = 0
+        for (const d of state.deptData) { tot += d.años?.[y]?.total ?? 0; pob += d.poblacion ?? 0 }
+        return pob > 0 ? Math.round((tot / pob) * 100000 * 10) / 10 : 0
+      })
+    }
+    const d = state.deptMap[cod]
+    return years.map(y => d?.años?.[y]?.tasa_x100k ?? 0)
   }
 
+  const ds1label = codigo ? state.deptMap[codigo]?.nombre ?? codigo : 'Nacional'
+  const subtitle = state.comparingDept
+    ? `${ds1label} vs ${state.comparingDept.nombre} (${years[0]}-${years[years.length-1]})`
+    : `Tendencia ${ds1label} (${years[0]}-${years[years.length-1]})`
   document.getElementById('evol-subtitle').textContent = subtitle
 
+  const datasets = [
+    {
+      label: ds1label,
+      data: series(codigo),
+      borderColor: '#fd8d3c', backgroundColor: 'rgba(253,141,60,0.12)',
+      fill: true, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#fd8d3c',
+    },
+  ]
+  if (state.comparingDept) {
+    datasets.push({
+      label: state.comparingDept.nombre,
+      data: series(state.comparingDept.codigo),
+      borderColor: '#4e79a7', backgroundColor: 'rgba(78,121,167,0.12)',
+      fill: true, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#4e79a7',
+      borderDash: [4, 2],
+    })
+  }
+
   if (state.charts.evol) {
-    state.charts.evol.data.datasets[0].data  = data
-    state.charts.evol.data.datasets[0].label = label
+    state.charts.evol.data.datasets = datasets
+    state.charts.evol.options.plugins.legend.display = !!state.comparingDept
     state.charts.evol.update()
     return
   }
   const ctx = document.getElementById('evol-chart').getContext('2d')
   state.charts.evol = new Chart(ctx, {
     type: 'line',
-    data: {
-      labels: YEARS.map(String),
-      datasets: [{
-        label,
-        data,
-        borderColor:     '#fd8d3c',
-        backgroundColor: 'rgba(253,141,60,0.15)',
-        fill: true,
-        tension: 0.35,
-        pointRadius: 4,
-        pointBackgroundColor: '#fd8d3c',
-      }]
-    },
+    data: { labels: years.map(String), datasets },
     options: {
       ...CHART_BASE,
+      plugins: {
+        legend: {
+          display: !!state.comparingDept,
+          labels: { color: '#ccd6e0', font: { size: 11 } },
+        },
+      },
       scales: {
         y: { beginAtZero: false, ticks: { color: '#8ca0b3' } },
         x: { ticks: { color: '#8ca0b3' } },
@@ -404,7 +590,6 @@ function updateTipoChart(codigo) {
       return acc
     }, {})
   }
-
   const data   = TIPOS.map(t => yr[t] ?? 0)
   const labels = TIPOS.map(t => TIPOS_LABEL[t])
 
@@ -419,25 +604,106 @@ function updateTipoChart(codigo) {
     type: 'doughnut',
     data: {
       labels,
-      datasets: [{
-        data,
-        backgroundColor: TIPOS_COLORS,
-        borderColor:     '#0d1b2a',
-        borderWidth: 2,
-      }]
+      datasets: [{ data, backgroundColor: TIPOS_COLORS, borderColor: '#0d1b2a', borderWidth: 2 }]
     },
     options: {
       ...CHART_BASE,
       plugins: {
         legend: {
-          display: true,
-          position: 'right',
+          display: true, position: 'right',
           labels: { color: '#ccd6e0', font: { size: 11 }, boxWidth: 14 },
         },
       },
     }
   })
 }
+
+// ─── Tabla de datos ───────────────────────────────────────────────────────────
+function renderTable() {
+  const year     = state.year
+  const prevYear = year - 1
+
+  const rows = state.deptData.map(d => {
+    const yr   = d.años?.[year] || {}
+    const prev = d.años?.[prevYear] || {}
+    const tipo_max = TIPOS.reduce((a, b) => (yr[a] || 0) > (yr[b] || 0) ? a : b, TIPOS[0])
+    const delta = prev.tasa_x100k ? (yr.tasa_x100k - prev.tasa_x100k) / prev.tasa_x100k * 100 : null
+    return {
+      nombre:     d.nombre,
+      codigo:     d.codigo,
+      tasa_x100k: yr.tasa_x100k   || 0,
+      total:      yr.total        || 0,
+      delta,
+      tipo_max,
+    }
+  })
+
+  rows.sort((a, b) => {
+    let av = a[state.sortCol], bv = b[state.sortCol]
+    if (av === null) av = state.sortAsc ? Infinity : -Infinity
+    if (bv === null) bv = state.sortAsc ? Infinity : -Infinity
+    return state.sortAsc ? (av > bv ? 1 : -1) : (av < bv ? 1 : -1)
+  })
+
+  document.getElementById('tabla-body').innerHTML = rows.map(r => {
+    const deltaClass = r.delta === null ? '' : r.delta > 0 ? 'delta-up' : 'delta-down'
+    const deltaText  = r.delta === null ? '—'
+      : (r.delta > 0 ? '▲ ' : '▼ ') + Math.abs(r.delta).toFixed(1) + '%'
+    return `<tr>
+      <td>${r.nombre}</td>
+      <td>${r.tasa_x100k.toLocaleString('es-CO')}</td>
+      <td>${r.total.toLocaleString('es-CO')}</td>
+      <td class="${deltaClass}">${deltaText}</td>
+      <td>${TIPOS_LABEL[r.tipo_max] || r.tipo_max}</td>
+    </tr>`
+  }).join('')
+
+  document.querySelectorAll('#data-table th.sortable').forEach(th => {
+    th.classList.remove('sorted-asc', 'sorted-desc')
+    const icon = th.querySelector('.sort-icon')
+    if (icon) icon.textContent = ''
+    if (th.dataset.col === state.sortCol) {
+      th.classList.add(state.sortAsc ? 'sorted-asc' : 'sorted-desc')
+    }
+  })
+
+  document.getElementById('tabla-subtitle').textContent = `Todos los departamentos · ${year}`
+}
+
+function initTableSort() {
+  document.querySelectorAll('#data-table th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      if (state.sortCol === th.dataset.col) {
+        state.sortAsc = !state.sortAsc
+      } else {
+        state.sortCol = th.dataset.col
+        state.sortAsc = th.dataset.col === 'nombre'
+      }
+      renderTable()
+    })
+  })
+}
+
+// ─── Selector de año ──────────────────────────────────────────────────────────
+document.getElementById('year-select').addEventListener('change', ev => {
+  state.year = +ev.target.value
+  buildDeptColorScale()
+  buildLegend()
+  redrawDeptColors()
+  updateKPIs()
+  updateStats()
+  updateBarChart()
+  renderTable()
+  if (state.selectedDept) {
+    updateInfoPanel(state.selectedDept.codigo, state.selectedDept.nombre)
+    updateEvolChart(state.selectedDept.codigo)
+    updateTipoChart(state.selectedDept.codigo)
+    if (state.geoCache[state.selectedDept.codigo]) drawMunicipalities(state.selectedDept.codigo)
+  } else {
+    updateEvolChart(null)
+    updateTipoChart(null)
+  }
+})
 
 // ─── Reiniciar vista ──────────────────────────────────────────────────────────
 function resetView() {
@@ -449,6 +715,8 @@ function resetView() {
     <h3>Selección</h3>
     <strong>Haz clic en un departamento para explorar sus municipios</strong>
     <p>Al seleccionar un departamento verás el croquis de sus municipios y el desglose de delitos.</p>`
+  updateBreadcrumb()
+  updateCompareBtn()
   updateBarChart()
   updateEvolChart(null)
   updateTipoChart(null)
@@ -456,25 +724,18 @@ function resetView() {
 
 document.getElementById('reset-zoom').addEventListener('click', resetView)
 
-// ─── Selector de año ──────────────────────────────────────────────────────────
-document.getElementById('year-select').addEventListener('change', ev => {
-  state.year = +ev.target.value
-  buildDeptColorScale()
-  buildLegend()
-  redrawDeptColors()
-  updateKPIs()
-  updateStats()
-  updateBarChart()
-  if (state.selectedDept) {
-    updateInfoPanel(state.selectedDept.codigo, state.selectedDept.nombre)
-    updateEvolChart(state.selectedDept.codigo)
-    updateTipoChart(state.selectedDept.codigo)
-    if (state.geoCache[state.selectedDept.codigo]) drawMunicipalities(state.selectedDept.codigo)
-  } else {
-    updateEvolChart(null)
-    updateTipoChart(null)
-  }
-})
+// ─── Poblar año desde datos (soporte dinámico para más años) ──────────────────
+function populateYearSelect() {
+  const years = Object.keys(state.deptData[0]?.años ?? {}).sort().reverse()
+  if (years.length === 0) return
+  const sel = document.getElementById('year-select')
+  sel.innerHTML = years.map(y =>
+    `<option value="${y}"${y === years[0] ? ' selected' : ''}>${y}</option>`
+  ).join('')
+  state.year = +years[0]
+  document.getElementById('periodo-texto').textContent =
+    `${years[years.length - 1]}-${years[0]}`
+}
 
 // ─── Inicialización ───────────────────────────────────────────────────────────
 async function init() {
@@ -493,14 +754,19 @@ async function init() {
     state.deptGeo  = dptoGeo.features
     state.deptMap  = Object.fromEntries(dptoJson.map(d => [d.codigo, d]))
 
+    populateYearSelect()
     buildDeptColorScale()
     buildLegend()
     drawDepartments()
-    updateKPIs()
+    updateKPIs(true)
     updateStats()
     updateBarChart()
     updateEvolChart(null)
     updateTipoChart(null)
+    renderTable()
+    initSearch()
+    initTipoFilter()
+    initTableSort()
 
     document.getElementById('country-info').innerHTML = `
       <h3>Selección</h3>
