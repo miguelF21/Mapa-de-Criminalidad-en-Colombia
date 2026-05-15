@@ -187,11 +187,10 @@ async function selectDepartment(feature) {
   mapGroup.selectAll('path.dept-path')
     .attr('opacity', d => d.properties.codigo === codigo ? 1 : 0.3)
 
-  document.getElementById('map-title').textContent   = nombre
+  document.getElementById('map-title').textContent    = nombre
   document.getElementById('map-subtitle').textContent = 'Mapa de municipios — haz clic en otro departamento o "Reiniciar vista"'
 
   updateInfoPanel(codigo, nombre)
-  updateBarChart()
   updateEvolChart(codigo)
   updateTipoChart(codigo)
 
@@ -200,9 +199,11 @@ async function selectDepartment(feature) {
       state.geoCache[codigo] = await fetch(`geo/municipios-${codigo}.geojson`).then(r => r.json())
     } catch(e) {
       console.warn('Sin geometría de municipios para', codigo)
+      updateBarChart()
       return
     }
   }
+  updateBarChart()
   drawMunicipalities(codigo)
 }
 
@@ -477,6 +478,9 @@ document.getElementById('year-select').addEventListener('change', ev => {
 
 // ─── Inicialización ───────────────────────────────────────────────────────────
 async function init() {
+  document.getElementById('country-info').innerHTML =
+    `<h3>Cargando…</h3><p>Descargando datos oficiales de criminalidad…</p>`
+
   try {
     const [dptoJson, munJson, dptoGeo] = await Promise.all([
       fetch('data/departamentos.json').then(r => r.json()),
@@ -497,6 +501,11 @@ async function init() {
     updateBarChart()
     updateEvolChart(null)
     updateTipoChart(null)
+
+    document.getElementById('country-info').innerHTML = `
+      <h3>Selección</h3>
+      <strong>Haz clic en un departamento para explorar sus municipios</strong>
+      <p>Al seleccionar un departamento verás el croquis de sus municipios y el desglose de delitos.</p>`
 
   } catch(e) {
     console.error('Error al inicializar:', e)
