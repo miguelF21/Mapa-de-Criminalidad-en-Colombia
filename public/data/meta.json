@@ -1,0 +1,57 @@
+{
+  "generado": "2026-05-15",
+  "periodo": "2019-2023",
+  "año_referencia_poblacion": 2023,
+  "metodologia": "Tasa por 100.000 hab = (delitos reportados / población DANE proyectada 2023) × 100.000",
+  "fuentes": [
+    {
+      "tipo": "hurto",
+      "nombre": "Hurto (todas las modalidades)",
+      "dataset_id": "9vha-vh9n",
+      "url": "https://www.datos.gov.co/resource/9vha-vh9n",
+      "proveedor": "Policía Nacional de Colombia — datos.gov.co (Socrata)"
+    },
+    {
+      "tipo": "lesiones",
+      "nombre": "Lesiones personales y accidentes de tránsito",
+      "dataset_id": "72sg-cybi",
+      "url": "https://www.datos.gov.co/resource/72sg-cybi",
+      "proveedor": "Policía Nacional de Colombia — datos.gov.co (Socrata)"
+    },
+    {
+      "tipo": "delitos_sexuales",
+      "nombre": "Delitos sexuales",
+      "dataset_id": "fpe5-yrmw",
+      "url": "https://www.datos.gov.co/resource/fpe5-yrmw",
+      "proveedor": "Policía Nacional de Colombia — datos.gov.co (Socrata)"
+    },
+    {
+      "tipo": "viol_intrafamiliar",
+      "nombre": "Violencia intrafamiliar",
+      "dataset_id": "vuyt-mqpw",
+      "url": "https://www.datos.gov.co/resource/vuyt-mqpw",
+      "proveedor": "Policía Nacional de Colombia — datos.gov.co (Socrata)"
+    },
+    {
+      "tipo": "amenazas",
+      "nombre": "Amenazas",
+      "dataset_id": "meew-mguv",
+      "url": "https://www.datos.gov.co/resource/meew-mguv",
+      "proveedor": "Policía Nacional de Colombia — datos.gov.co (Socrata)"
+    },
+    {
+      "tipo": "poblacion",
+      "nombre": "Proyecciones de Población por Departamento 2018-2070",
+      "proveedor": "DANE",
+      "url": "https://www.dane.gov.co/index.php/estadisticas-por-tema/demografia-y-poblacion/proyecciones-de-poblacion",
+      "año_corte": 2023
+    },
+    {
+      "tipo": "geometria",
+      "nombre": "Marco Geoestadístico Nacional 2018 — Departamentos y Municipios",
+      "proveedor": "DANE / caticoa3",
+      "url": "https://github.com/caticoa3/colombia_mapa",
+      "año_corte": 2018
+    }
+  ]
+}

@@ -1,0 +1,1718 @@
+[
+  {
+    "codigo": "11",
+    "nombre": "Bogotá D.C.",
+    "poblacion": 8380801,
+    "años": {
+      "2019": {
+        "hurto": 7792,
+        "lesiones": 4679,
+        "delitos_sexuales": 6308,
+        "viol_intrafamiliar": 3263,
+        "amenazas": 6512,
+        "total": 28554,
+        "tasa_x100k": 340.7
+      },
+      "2020": {
+        "hurto": 7080,
+        "lesiones": 4062,
+        "delitos_sexuales": 5102,
+        "viol_intrafamiliar": 2989,
+        "amenazas": 9555,
+        "total": 28788,
+        "tasa_x100k": 343.5
+      },
+      "2021": {
+        "hurto": 8627,
+        "lesiones": 5553,
+        "delitos_sexuales": 6206,
+        "viol_intrafamiliar": 2269,
+        "amenazas": 13672,
+        "total": 36327,
+        "tasa_x100k": 433.5
+      },
+      "2022": {
+        "hurto": 8780,
+        "lesiones": 5161,
+        "delitos_sexuales": 6597,
+        "viol_intrafamiliar": 2368,
+        "amenazas": 10784,
+        "total": 33690,
+        "tasa_x100k": 402
+      },
+      "2023": {
+        "hurto": 9801,
+        "lesiones": 5036,
+        "delitos_sexuales": 6782,
+        "viol_intrafamiliar": 2455,
+        "amenazas": 10959,
+        "total": 35033,
+        "tasa_x100k": 418
+      }
+    }
+  },
+  {
+    "codigo": "13",
+    "nombre": "Bolívar",
+    "poblacion": 2232063,
+    "años": {
+      "2019": {
+        "hurto": 1415,
+        "lesiones": 2954,
+        "delitos_sexuales": 1400,
+        "viol_intrafamiliar": 1833,
+        "amenazas": 1854,
+        "total": 9456,
+        "tasa_x100k": 423.6
+      },
+      "2020": {
+        "hurto": 886,
+        "lesiones": 2242,
+        "delitos_sexuales": 1194,
+        "viol_intrafamiliar": 1844,
+        "amenazas": 1849,
+        "total": 8015,
+        "tasa_x100k": 359.1
+      },
+      "2021": {
+        "hurto": 817,
+        "lesiones": 2513,
+        "delitos_sexuales": 1351,
+        "viol_intrafamiliar": 1810,
+        "amenazas": 2116,
+        "total": 8607,
+        "tasa_x100k": 385.6
+      },
+      "2022": {
+        "hurto": 923,
+        "lesiones": 3425,
+        "delitos_sexuales": 1089,
+        "viol_intrafamiliar": 1842,
+        "amenazas": 2558,
+        "total": 9837,
+        "tasa_x100k": 440.7
+      },
+      "2023": {
+        "hurto": 963,
+        "lesiones": 3425,
+        "delitos_sexuales": 924,
+        "viol_intrafamiliar": 1927,
+        "amenazas": 2874,
+        "total": 10113,
+        "tasa_x100k": 453.1
+      }
+    }
+  },
+  {
+    "codigo": "15",
+    "nombre": "Boyacá",
+    "poblacion": 1302601,
+    "años": {
+      "2019": {
+        "hurto": 194,
+        "lesiones": 4058,
+        "delitos_sexuales": 980,
+        "viol_intrafamiliar": 2720,
+        "amenazas": 1583,
+        "total": 9535,
+        "tasa_x100k": 732
+      },
+      "2020": {
+        "hurto": 123,
+        "lesiones": 3020,
+        "delitos_sexuales": 785,
+        "viol_intrafamiliar": 3125,
+        "amenazas": 1139,
+        "total": 8192,
+        "tasa_x100k": 628.9
+      },
+      "2021": {
+        "hurto": 206,
+        "lesiones": 3869,
+        "delitos_sexuales": 942,
+        "viol_intrafamiliar": 3256,
+        "amenazas": 1303,
+        "total": 9576,
+        "tasa_x100k": 735.1
+      },
+      "2022": {
+        "hurto": 236,
+        "lesiones": 4372,
+        "delitos_sexuales": 680,
+        "viol_intrafamiliar": 2456,
+        "amenazas": 1125,
+        "total": 8869,
+        "tasa_x100k": 680.9
+      },
+      "2023": {
+        "hurto": 262,
+        "lesiones": 4654,
+        "delitos_sexuales": 748,
+        "viol_intrafamiliar": 3231,
+        "amenazas": 1308,
+        "total": 10203,
+        "tasa_x100k": 783.3
+      }
+    }
+  },
+  {
+    "codigo": "17",
+    "nombre": "Caldas",
+    "poblacion": 1014093,
+    "años": {
+      "2019": {
+        "hurto": 107,
+        "lesiones": 2358,
+        "delitos_sexuales": 999,
+        "viol_intrafamiliar": 1119,
+        "amenazas": 624,
+        "total": 5207,
+        "tasa_x100k": 513.5
+      },
+      "2020": {
+        "hurto": 87,
+        "lesiones": 2204,
+        "delitos_sexuales": 752,
+        "viol_intrafamiliar": 1271,
+        "amenazas": 470,
+        "total": 4784,
+        "tasa_x100k": 471.8
+      },
+      "2021": {
+        "hurto": 120,
+        "lesiones": 2747,
+        "delitos_sexuales": 776,
+        "viol_intrafamiliar": 1312,
+        "amenazas": 507,
+        "total": 5462,
+        "tasa_x100k": 538.6
+      },
+      "2022": {
+        "hurto": 153,
+        "lesiones": 2727,
+        "delitos_sexuales": 648,
+        "viol_intrafamiliar": 1052,
+        "amenazas": 474,
+        "total": 5054,
+        "tasa_x100k": 498.4
+      },
+      "2023": {
+        "hurto": 169,
+        "lesiones": 2457,
+        "delitos_sexuales": 573,
+        "viol_intrafamiliar": 1112,
+        "amenazas": 320,
+        "total": 4631,
+        "tasa_x100k": 456.7
+      }
+    }
+  },
+  {
+    "codigo": "18",
+    "nombre": "Caquetá",
+    "poblacion": 505847,
+    "años": {
+      "2019": {
+        "hurto": 359,
+        "lesiones": 828,
+        "delitos_sexuales": 379,
+        "viol_intrafamiliar": 435,
+        "amenazas": 613,
+        "total": 2614,
+        "tasa_x100k": 516.8
+      },
+      "2020": {
+        "hurto": 186,
+        "lesiones": 490,
+        "delitos_sexuales": 306,
+        "viol_intrafamiliar": 470,
+        "amenazas": 376,
+        "total": 1828,
+        "tasa_x100k": 361.4
+      },
+      "2021": {
+        "hurto": 252,
+        "lesiones": 627,
+        "delitos_sexuales": 371,
+        "viol_intrafamiliar": 508,
+        "amenazas": 383,
+        "total": 2141,
+        "tasa_x100k": 423.3
+      },
+      "2022": {
+        "hurto": 258,
+        "lesiones": 725,
+        "delitos_sexuales": 255,
+        "viol_intrafamiliar": 344,
+        "amenazas": 734,
+        "total": 2316,
+        "tasa_x100k": 457.8
+      },
+      "2023": {
+        "hurto": 253,
+        "lesiones": 794,
+        "delitos_sexuales": 274,
+        "viol_intrafamiliar": 421,
+        "amenazas": 837,
+        "total": 2579,
+        "tasa_x100k": 509.8
+      }
+    }
+  },
+  {
+    "codigo": "19",
+    "nombre": "Cauca",
+    "poblacion": 1468895,
+    "años": {
+      "2019": {
+        "hurto": 3218,
+        "lesiones": 3147,
+        "delitos_sexuales": 1026,
+        "viol_intrafamiliar": 2017,
+        "amenazas": 2385,
+        "total": 11793,
+        "tasa_x100k": 802.8
+      },
+      "2020": {
+        "hurto": 2082,
+        "lesiones": 2084,
+        "delitos_sexuales": 747,
+        "viol_intrafamiliar": 1737,
+        "amenazas": 1343,
+        "total": 7993,
+        "tasa_x100k": 544.2
+      },
+      "2021": {
+        "hurto": 2527,
+        "lesiones": 2254,
+        "delitos_sexuales": 772,
+        "viol_intrafamiliar": 2015,
+        "amenazas": 1856,
+        "total": 9424,
+        "tasa_x100k": 641.6
+      },
+      "2022": {
+        "hurto": 2809,
+        "lesiones": 2688,
+        "delitos_sexuales": 730,
+        "viol_intrafamiliar": 1934,
+        "amenazas": 2466,
+        "total": 10627,
+        "tasa_x100k": 723.5
+      },
+      "2023": {
+        "hurto": 2767,
+        "lesiones": 2545,
+        "delitos_sexuales": 807,
+        "viol_intrafamiliar": 1945,
+        "amenazas": 2956,
+        "total": 11020,
+        "tasa_x100k": 750.2
+      }
+    }
+  },
+  {
+    "codigo": "20",
+    "nombre": "Cesar",
+    "poblacion": 1165895,
+    "años": {
+      "2019": {
+        "hurto": 1404,
+        "lesiones": 1608,
+        "delitos_sexuales": 803,
+        "viol_intrafamiliar": 913,
+        "amenazas": 1654,
+        "total": 6382,
+        "tasa_x100k": 547.4
+      },
+      "2020": {
+        "hurto": 996,
+        "lesiones": 1396,
+        "delitos_sexuales": 744,
+        "viol_intrafamiliar": 1171,
+        "amenazas": 1264,
+        "total": 5571,
+        "tasa_x100k": 477.8
+      },
+      "2021": {
+        "hurto": 980,
+        "lesiones": 1744,
+        "delitos_sexuales": 906,
+        "viol_intrafamiliar": 1548,
+        "amenazas": 1691,
+        "total": 6869,
+        "tasa_x100k": 589.2
+      },
+      "2022": {
+        "hurto": 1247,
+        "lesiones": 1959,
+        "delitos_sexuales": 657,
+        "viol_intrafamiliar": 1509,
+        "amenazas": 1987,
+        "total": 7359,
+        "tasa_x100k": 631.2
+      },
+      "2023": {
+        "hurto": 1450,
+        "lesiones": 2222,
+        "delitos_sexuales": 695,
+        "viol_intrafamiliar": 1407,
+        "amenazas": 1856,
+        "total": 7630,
+        "tasa_x100k": 654.4
+      }
+    }
+  },
+  {
+    "codigo": "23",
+    "nombre": "Córdoba",
+    "poblacion": 1862175,
+    "años": {
+      "2019": {
+        "hurto": 763,
+        "lesiones": 2494,
+        "delitos_sexuales": 924,
+        "viol_intrafamiliar": 1443,
+        "amenazas": 2388,
+        "total": 8012,
+        "tasa_x100k": 430.2
+      },
+      "2020": {
+        "hurto": 402,
+        "lesiones": 1595,
+        "delitos_sexuales": 725,
+        "viol_intrafamiliar": 1224,
+        "amenazas": 1213,
+        "total": 5159,
+        "tasa_x100k": 277
+      },
+      "2021": {
+        "hurto": 495,
+        "lesiones": 2208,
+        "delitos_sexuales": 1029,
+        "viol_intrafamiliar": 1670,
+        "amenazas": 1932,
+        "total": 7334,
+        "tasa_x100k": 393.8
+      },
+      "2022": {
+        "hurto": 589,
+        "lesiones": 1990,
+        "delitos_sexuales": 555,
+        "viol_intrafamiliar": 999,
+        "amenazas": 1521,
+        "total": 5654,
+        "tasa_x100k": 303.6
+      },
+      "2023": {
+        "hurto": 593,
+        "lesiones": 1859,
+        "delitos_sexuales": 197,
+        "viol_intrafamiliar": 739,
+        "amenazas": 1780,
+        "total": 5168,
+        "tasa_x100k": 277.5
+      }
+    }
+  },
+  {
+    "codigo": "25",
+    "nombre": "Cundinamarca",
+    "poblacion": 3342704,
+    "años": {
+      "2019": {
+        "hurto": 1347,
+        "lesiones": 8259,
+        "delitos_sexuales": 2245,
+        "viol_intrafamiliar": 4879,
+        "amenazas": 1763,
+        "total": 18493,
+        "tasa_x100k": 553.2
+      },
+      "2020": {
+        "hurto": 1212,
+        "lesiones": 6529,
+        "delitos_sexuales": 1937,
+        "viol_intrafamiliar": 6666,
+        "amenazas": 1979,
+        "total": 18323,
+        "tasa_x100k": 548.1
+      },
+      "2021": {
+        "hurto": 2087,
+        "lesiones": 8608,
+        "delitos_sexuales": 2021,
+        "viol_intrafamiliar": 6742,
+        "amenazas": 3520,
+        "total": 22978,
+        "tasa_x100k": 687.4
+      },
+      "2022": {
+        "hurto": 2345,
+        "lesiones": 9551,
+        "delitos_sexuales": 1599,
+        "viol_intrafamiliar": 6612,
+        "amenazas": 4781,
+        "total": 24888,
+        "tasa_x100k": 744.5
+      },
+      "2023": {
+        "hurto": 2015,
+        "lesiones": 9224,
+        "delitos_sexuales": 1647,
+        "viol_intrafamiliar": 5849,
+        "amenazas": 3790,
+        "total": 22525,
+        "tasa_x100k": 673.9
+      }
+    }
+  },
+  {
+    "codigo": "27",
+    "nombre": "Chocó",
+    "poblacion": 540682,
+    "años": {
+      "2019": {
+        "hurto": 448,
+        "lesiones": 724,
+        "delitos_sexuales": 249,
+        "viol_intrafamiliar": 226,
+        "amenazas": 533,
+        "total": 2180,
+        "tasa_x100k": 403.2
+      },
+      "2020": {
+        "hurto": 283,
+        "lesiones": 479,
+        "delitos_sexuales": 210,
+        "viol_intrafamiliar": 295,
+        "amenazas": 579,
+        "total": 1846,
+        "tasa_x100k": 341.4
+      },
+      "2021": {
+        "hurto": 339,
+        "lesiones": 497,
+        "delitos_sexuales": 213,
+        "viol_intrafamiliar": 300,
+        "amenazas": 628,
+        "total": 1977,
+        "tasa_x100k": 365.6
+      },
+      "2022": {
+        "hurto": 404,
+        "lesiones": 578,
+        "delitos_sexuales": 161,
+        "viol_intrafamiliar": 287,
+        "amenazas": 730,
+        "total": 2160,
+        "tasa_x100k": 399.5
+      },
+      "2023": {
+        "hurto": 471,
+        "lesiones": 528,
+        "delitos_sexuales": 189,
+        "viol_intrafamiliar": 300,
+        "amenazas": 640,
+        "total": 2128,
+        "tasa_x100k": 393.6
+      }
+    }
+  },
+  {
+    "codigo": "41",
+    "nombre": "Huila",
+    "poblacion": 1206026,
+    "años": {
+      "2019": {
+        "hurto": 925,
+        "lesiones": 3552,
+        "delitos_sexuales": 1268,
+        "viol_intrafamiliar": 1735,
+        "amenazas": 1543,
+        "total": 9023,
+        "tasa_x100k": 748.2
+      },
+      "2020": {
+        "hurto": 704,
+        "lesiones": 2561,
+        "delitos_sexuales": 999,
+        "viol_intrafamiliar": 2212,
+        "amenazas": 1102,
+        "total": 7578,
+        "tasa_x100k": 628.3
+      },
+      "2021": {
+        "hurto": 1239,
+        "lesiones": 3137,
+        "delitos_sexuales": 1034,
+        "viol_intrafamiliar": 2377,
+        "amenazas": 1693,
+        "total": 9480,
+        "tasa_x100k": 786.1
+      },
+      "2022": {
+        "hurto": 1952,
+        "lesiones": 3580,
+        "delitos_sexuales": 866,
+        "viol_intrafamiliar": 1659,
+        "amenazas": 2084,
+        "total": 10141,
+        "tasa_x100k": 840.9
+      },
+      "2023": {
+        "hurto": 2262,
+        "lesiones": 3530,
+        "delitos_sexuales": 735,
+        "viol_intrafamiliar": 1476,
+        "amenazas": 2379,
+        "total": 10382,
+        "tasa_x100k": 860.8
+      }
+    }
+  },
+  {
+    "codigo": "44",
+    "nombre": "La Guajira",
+    "poblacion": 1049019,
+    "años": {
+      "2019": {
+        "hurto": 1020,
+        "lesiones": 1092,
+        "delitos_sexuales": 308,
+        "viol_intrafamiliar": 304,
+        "amenazas": 917,
+        "total": 3641,
+        "tasa_x100k": 347.1
+      },
+      "2020": {
+        "hurto": 827,
+        "lesiones": 639,
+        "delitos_sexuales": 303,
+        "viol_intrafamiliar": 449,
+        "amenazas": 376,
+        "total": 2594,
+        "tasa_x100k": 247.3
+      },
+      "2021": {
+        "hurto": 735,
+        "lesiones": 749,
+        "delitos_sexuales": 296,
+        "viol_intrafamiliar": 517,
+        "amenazas": 546,
+        "total": 2843,
+        "tasa_x100k": 271
+      },
+      "2022": {
+        "hurto": 1034,
+        "lesiones": 1091,
+        "delitos_sexuales": 270,
+        "viol_intrafamiliar": 356,
+        "amenazas": 834,
+        "total": 3585,
+        "tasa_x100k": 341.7
+      },
+      "2023": {
+        "hurto": 923,
+        "lesiones": 905,
+        "delitos_sexuales": 208,
+        "viol_intrafamiliar": 354,
+        "amenazas": 969,
+        "total": 3359,
+        "tasa_x100k": 320.2
+      }
+    }
+  },
+  {
+    "codigo": "47",
+    "nombre": "Magdalena",
+    "poblacion": 1350044,
+    "años": {
+      "2019": {
+        "hurto": 906,
+        "lesiones": 2046,
+        "delitos_sexuales": 831,
+        "viol_intrafamiliar": 1029,
+        "amenazas": 1288,
+        "total": 6100,
+        "tasa_x100k": 451.8
+      },
+      "2020": {
+        "hurto": 588,
+        "lesiones": 1531,
+        "delitos_sexuales": 702,
+        "viol_intrafamiliar": 1089,
+        "amenazas": 786,
+        "total": 4696,
+        "tasa_x100k": 347.8
+      },
+      "2021": {
+        "hurto": 477,
+        "lesiones": 1750,
+        "delitos_sexuales": 830,
+        "viol_intrafamiliar": 1175,
+        "amenazas": 1421,
+        "total": 5653,
+        "tasa_x100k": 418.7
+      },
+      "2022": {
+        "hurto": 773,
+        "lesiones": 2132,
+        "delitos_sexuales": 582,
+        "viol_intrafamiliar": 1223,
+        "amenazas": 1990,
+        "total": 6700,
+        "tasa_x100k": 496.3
+      },
+      "2023": {
+        "hurto": 816,
+        "lesiones": 1827,
+        "delitos_sexuales": 540,
+        "viol_intrafamiliar": 1210,
+        "amenazas": 1344,
+        "total": 5737,
+        "tasa_x100k": 424.9
+      }
+    }
+  },
+  {
+    "codigo": "50",
+    "nombre": "Meta",
+    "poblacion": 1151940,
+    "años": {
+      "2019": {
+        "hurto": 883,
+        "lesiones": 3167,
+        "delitos_sexuales": 1058,
+        "viol_intrafamiliar": 1789,
+        "amenazas": 2410,
+        "total": 9307,
+        "tasa_x100k": 807.9
+      },
+      "2020": {
+        "hurto": 662,
+        "lesiones": 2369,
+        "delitos_sexuales": 913,
+        "viol_intrafamiliar": 1765,
+        "amenazas": 1717,
+        "total": 7426,
+        "tasa_x100k": 644.7
+      },
+      "2021": {
+        "hurto": 863,
+        "lesiones": 3002,
+        "delitos_sexuales": 1023,
+        "viol_intrafamiliar": 2047,
+        "amenazas": 2247,
+        "total": 9182,
+        "tasa_x100k": 797.1
+      },
+      "2022": {
+        "hurto": 1037,
+        "lesiones": 3223,
+        "delitos_sexuales": 835,
+        "viol_intrafamiliar": 1635,
+        "amenazas": 3808,
+        "total": 10538,
+        "tasa_x100k": 914.8
+      },
+      "2023": {
+        "hurto": 1265,
+        "lesiones": 3099,
+        "delitos_sexuales": 946,
+        "viol_intrafamiliar": 1337,
+        "amenazas": 2657,
+        "total": 9304,
+        "tasa_x100k": 807.7
+      }
+    }
+  },
+  {
+    "codigo": "52",
+    "nombre": "Nariño",
+    "poblacion": 1848571,
+    "años": {
+      "2019": {
+        "hurto": 1468,
+        "lesiones": 2947,
+        "delitos_sexuales": 1044,
+        "viol_intrafamiliar": 2049,
+        "amenazas": 2233,
+        "total": 9741,
+        "tasa_x100k": 526.9
+      },
+      "2020": {
+        "hurto": 817,
+        "lesiones": 2129,
+        "delitos_sexuales": 765,
+        "viol_intrafamiliar": 1530,
+        "amenazas": 1401,
+        "total": 6642,
+        "tasa_x100k": 359.3
+      },
+      "2021": {
+        "hurto": 1049,
+        "lesiones": 2297,
+        "delitos_sexuales": 882,
+        "viol_intrafamiliar": 1729,
+        "amenazas": 1941,
+        "total": 7898,
+        "tasa_x100k": 427.2
+      },
+      "2022": {
+        "hurto": 1324,
+        "lesiones": 2782,
+        "delitos_sexuales": 885,
+        "viol_intrafamiliar": 1917,
+        "amenazas": 2522,
+        "total": 9430,
+        "tasa_x100k": 510.1
+      },
+      "2023": {
+        "hurto": 1535,
+        "lesiones": 2792,
+        "delitos_sexuales": 998,
+        "viol_intrafamiliar": 1746,
+        "amenazas": 2523,
+        "total": 9594,
+        "tasa_x100k": 519
+      }
+    }
+  },
+  {
+    "codigo": "54",
+    "nombre": "Norte de Santander",
+    "poblacion": 1543234,
+    "años": {
+      "2019": {
+        "hurto": 1264,
+        "lesiones": 2681,
+        "delitos_sexuales": 813,
+        "viol_intrafamiliar": 1614,
+        "amenazas": 1866,
+        "total": 8238,
+        "tasa_x100k": 533.8
+      },
+      "2020": {
+        "hurto": 1277,
+        "lesiones": 2039,
+        "delitos_sexuales": 701,
+        "viol_intrafamiliar": 1632,
+        "amenazas": 2114,
+        "total": 7763,
+        "tasa_x100k": 503
+      },
+      "2021": {
+        "hurto": 1301,
+        "lesiones": 2346,
+        "delitos_sexuales": 777,
+        "viol_intrafamiliar": 1600,
+        "amenazas": 3102,
+        "total": 9126,
+        "tasa_x100k": 591.4
+      },
+      "2022": {
+        "hurto": 1134,
+        "lesiones": 2368,
+        "delitos_sexuales": 481,
+        "viol_intrafamiliar": 959,
+        "amenazas": 2349,
+        "total": 7291,
+        "tasa_x100k": 472.4
+      },
+      "2023": {
+        "hurto": 1388,
+        "lesiones": 2590,
+        "delitos_sexuales": 543,
+        "viol_intrafamiliar": 1114,
+        "amenazas": 2754,
+        "total": 8389,
+        "tasa_x100k": 543.6
+      }
+    }
+  },
+  {
+    "codigo": "63",
+    "nombre": "Quindío",
+    "poblacion": 590796,
+    "años": {
+      "2019": {
+        "hurto": 265,
+        "lesiones": 1567,
+        "delitos_sexuales": 398,
+        "viol_intrafamiliar": 588,
+        "amenazas": 434,
+        "total": 3252,
+        "tasa_x100k": 550.4
+      },
+      "2020": {
+        "hurto": 183,
+        "lesiones": 1251,
+        "delitos_sexuales": 383,
+        "viol_intrafamiliar": 670,
+        "amenazas": 211,
+        "total": 2698,
+        "tasa_x100k": 456.7
+      },
+      "2021": {
+        "hurto": 223,
+        "lesiones": 1388,
+        "delitos_sexuales": 466,
+        "viol_intrafamiliar": 658,
+        "amenazas": 283,
+        "total": 3018,
+        "tasa_x100k": 510.8
+      },
+      "2022": {
+        "hurto": 204,
+        "lesiones": 1564,
+        "delitos_sexuales": 216,
+        "viol_intrafamiliar": 575,
+        "amenazas": 334,
+        "total": 2893,
+        "tasa_x100k": 489.7
+      },
+      "2023": {
+        "hurto": 256,
+        "lesiones": 1387,
+        "delitos_sexuales": 254,
+        "viol_intrafamiliar": 802,
+        "amenazas": 558,
+        "total": 3257,
+        "tasa_x100k": 551.3
+      }
+    }
+  },
+  {
+    "codigo": "66",
+    "nombre": "Risaralda",
+    "poblacion": 993339,
+    "años": {
+      "2019": {
+        "hurto": 243,
+        "lesiones": 2885,
+        "delitos_sexuales": 990,
+        "viol_intrafamiliar": 1435,
+        "amenazas": 430,
+        "total": 5983,
+        "tasa_x100k": 602.3
+      },
+      "2020": {
+        "hurto": 158,
+        "lesiones": 2199,
+        "delitos_sexuales": 747,
+        "viol_intrafamiliar": 1305,
+        "amenazas": 179,
+        "total": 4588,
+        "tasa_x100k": 461.9
+      },
+      "2021": {
+        "hurto": 342,
+        "lesiones": 2492,
+        "delitos_sexuales": 780,
+        "viol_intrafamiliar": 1607,
+        "amenazas": 318,
+        "total": 5539,
+        "tasa_x100k": 557.6
+      },
+      "2022": {
+        "hurto": 418,
+        "lesiones": 2399,
+        "delitos_sexuales": 605,
+        "viol_intrafamiliar": 1011,
+        "amenazas": 522,
+        "total": 4955,
+        "tasa_x100k": 498.8
+      },
+      "2023": {
+        "hurto": 471,
+        "lesiones": 2324,
+        "delitos_sexuales": 646,
+        "viol_intrafamiliar": 1278,
+        "amenazas": 569,
+        "total": 5288,
+        "tasa_x100k": 532.3
+      }
+    }
+  },
+  {
+    "codigo": "68",
+    "nombre": "Santander",
+    "poblacion": 2308956,
+    "años": {
+      "2019": {
+        "hurto": 1482,
+        "lesiones": 6673,
+        "delitos_sexuales": 1826,
+        "viol_intrafamiliar": 3402,
+        "amenazas": 2147,
+        "total": 15530,
+        "tasa_x100k": 672.6
+      },
+      "2020": {
+        "hurto": 1080,
+        "lesiones": 4896,
+        "delitos_sexuales": 1613,
+        "viol_intrafamiliar": 3848,
+        "amenazas": 2366,
+        "total": 13803,
+        "tasa_x100k": 597.8
+      },
+      "2021": {
+        "hurto": 1593,
+        "lesiones": 6051,
+        "delitos_sexuales": 1732,
+        "viol_intrafamiliar": 4209,
+        "amenazas": 4146,
+        "total": 17731,
+        "tasa_x100k": 767.9
+      },
+      "2022": {
+        "hurto": 1443,
+        "lesiones": 5536,
+        "delitos_sexuales": 1134,
+        "viol_intrafamiliar": 3064,
+        "amenazas": 3327,
+        "total": 14504,
+        "tasa_x100k": 628.2
+      },
+      "2023": {
+        "hurto": 1600,
+        "lesiones": 5851,
+        "delitos_sexuales": 1189,
+        "viol_intrafamiliar": 3432,
+        "amenazas": 4235,
+        "total": 16307,
+        "tasa_x100k": 706.2
+      }
+    }
+  },
+  {
+    "codigo": "70",
+    "nombre": "Sucre",
+    "poblacion": 963839,
+    "años": {
+      "2019": {
+        "hurto": 583,
+        "lesiones": 1565,
+        "delitos_sexuales": 530,
+        "viol_intrafamiliar": 969,
+        "amenazas": 978,
+        "total": 4625,
+        "tasa_x100k": 479.9
+      },
+      "2020": {
+        "hurto": 401,
+        "lesiones": 1178,
+        "delitos_sexuales": 451,
+        "viol_intrafamiliar": 950,
+        "amenazas": 683,
+        "total": 3663,
+        "tasa_x100k": 380
+      },
+      "2021": {
+        "hurto": 377,
+        "lesiones": 1351,
+        "delitos_sexuales": 430,
+        "viol_intrafamiliar": 1132,
+        "amenazas": 934,
+        "total": 4224,
+        "tasa_x100k": 438.2
+      },
+      "2022": {
+        "hurto": 368,
+        "lesiones": 1337,
+        "delitos_sexuales": 290,
+        "viol_intrafamiliar": 869,
+        "amenazas": 668,
+        "total": 3532,
+        "tasa_x100k": 366.5
+      },
+      "2023": {
+        "hurto": 292,
+        "lesiones": 1305,
+        "delitos_sexuales": 313,
+        "viol_intrafamiliar": 908,
+        "amenazas": 959,
+        "total": 3777,
+        "tasa_x100k": 391.9
+      }
+    }
+  },
+  {
+    "codigo": "73",
+    "nombre": "Tolima",
+    "poblacion": 1297819,
+    "años": {
+      "2019": {
+        "hurto": 641,
+        "lesiones": 4512,
+        "delitos_sexuales": 1532,
+        "viol_intrafamiliar": 2065,
+        "amenazas": 1857,
+        "total": 10607,
+        "tasa_x100k": 817.3
+      },
+      "2020": {
+        "hurto": 424,
+        "lesiones": 3871,
+        "delitos_sexuales": 1230,
+        "viol_intrafamiliar": 2233,
+        "amenazas": 1352,
+        "total": 9110,
+        "tasa_x100k": 701.9
+      },
+      "2021": {
+        "hurto": 531,
+        "lesiones": 4568,
+        "delitos_sexuales": 1316,
+        "viol_intrafamiliar": 2475,
+        "amenazas": 1868,
+        "total": 10758,
+        "tasa_x100k": 828.9
+      },
+      "2022": {
+        "hurto": 860,
+        "lesiones": 4766,
+        "delitos_sexuales": 1038,
+        "viol_intrafamiliar": 2154,
+        "amenazas": 2435,
+        "total": 11253,
+        "tasa_x100k": 867.1
+      },
+      "2023": {
+        "hurto": 951,
+        "lesiones": 4358,
+        "delitos_sexuales": 991,
+        "viol_intrafamiliar": 2144,
+        "amenazas": 2914,
+        "total": 11358,
+        "tasa_x100k": 875.2
+      }
+    }
+  },
+  {
+    "codigo": "76",
+    "nombre": "Valle del Cauca",
+    "poblacion": 4760286,
+    "años": {
+      "2019": {
+        "hurto": 7037,
+        "lesiones": 10020,
+        "delitos_sexuales": 3593,
+        "viol_intrafamiliar": 4191,
+        "amenazas": 7093,
+        "total": 31934,
+        "tasa_x100k": 670.8
+      },
+      "2020": {
+        "hurto": 5683,
+        "lesiones": 7653,
+        "delitos_sexuales": 2623,
+        "viol_intrafamiliar": 4388,
+        "amenazas": 4595,
+        "total": 24942,
+        "tasa_x100k": 524
+      },
+      "2021": {
+        "hurto": 6654,
+        "lesiones": 8526,
+        "delitos_sexuales": 2795,
+        "viol_intrafamiliar": 4881,
+        "amenazas": 7437,
+        "total": 30293,
+        "tasa_x100k": 636.4
+      },
+      "2022": {
+        "hurto": 6745,
+        "lesiones": 9516,
+        "delitos_sexuales": 2122,
+        "viol_intrafamiliar": 4549,
+        "amenazas": 8551,
+        "total": 31483,
+        "tasa_x100k": 661.4
+      },
+      "2023": {
+        "hurto": 7118,
+        "lesiones": 9736,
+        "delitos_sexuales": 2317,
+        "viol_intrafamiliar": 4461,
+        "amenazas": 6720,
+        "total": 30352,
+        "tasa_x100k": 637.6
+      }
+    }
+  },
+  {
+    "codigo": "81",
+    "nombre": "Arauca",
+    "poblacion": 300890,
+    "años": {
+      "2019": {
+        "hurto": 294,
+        "lesiones": 468,
+        "delitos_sexuales": 305,
+        "viol_intrafamiliar": 338,
+        "amenazas": 433,
+        "total": 1838,
+        "tasa_x100k": 610.9
+      },
+      "2020": {
+        "hurto": 231,
+        "lesiones": 374,
+        "delitos_sexuales": 204,
+        "viol_intrafamiliar": 348,
+        "amenazas": 303,
+        "total": 1460,
+        "tasa_x100k": 485.2
+      },
+      "2021": {
+        "hurto": 194,
+        "lesiones": 411,
+        "delitos_sexuales": 199,
+        "viol_intrafamiliar": 308,
+        "amenazas": 416,
+        "total": 1528,
+        "tasa_x100k": 507.8
+      },
+      "2022": {
+        "hurto": 158,
+        "lesiones": 351,
+        "delitos_sexuales": 179,
+        "viol_intrafamiliar": 213,
+        "amenazas": 703,
+        "total": 1604,
+        "tasa_x100k": 533.1
+      },
+      "2023": {
+        "hurto": 72,
+        "lesiones": 330,
+        "delitos_sexuales": 152,
+        "viol_intrafamiliar": 143,
+        "amenazas": 445,
+        "total": 1142,
+        "tasa_x100k": 379.5
+      }
+    }
+  },
+  {
+    "codigo": "85",
+    "nombre": "Casanare",
+    "poblacion": 474711,
+    "años": {
+      "2019": {
+        "hurto": 318,
+        "lesiones": 1387,
+        "delitos_sexuales": 332,
+        "viol_intrafamiliar": 622,
+        "amenazas": 281,
+        "total": 2940,
+        "tasa_x100k": 619.3
+      },
+      "2020": {
+        "hurto": 268,
+        "lesiones": 931,
+        "delitos_sexuales": 283,
+        "viol_intrafamiliar": 642,
+        "amenazas": 162,
+        "total": 2286,
+        "tasa_x100k": 481.6
+      },
+      "2021": {
+        "hurto": 303,
+        "lesiones": 1065,
+        "delitos_sexuales": 313,
+        "viol_intrafamiliar": 716,
+        "amenazas": 300,
+        "total": 2697,
+        "tasa_x100k": 568.1
+      },
+      "2022": {
+        "hurto": 534,
+        "lesiones": 1273,
+        "delitos_sexuales": 188,
+        "viol_intrafamiliar": 602,
+        "amenazas": 408,
+        "total": 3005,
+        "tasa_x100k": 633
+      },
+      "2023": {
+        "hurto": 404,
+        "lesiones": 1151,
+        "delitos_sexuales": 240,
+        "viol_intrafamiliar": 707,
+        "amenazas": 392,
+        "total": 2894,
+        "tasa_x100k": 609.6
+      }
+    }
+  },
+  {
+    "codigo": "86",
+    "nombre": "Putumayo",
+    "poblacion": 368400,
+    "años": {
+      "2019": {
+        "hurto": 340,
+        "lesiones": 407,
+        "delitos_sexuales": 373,
+        "viol_intrafamiliar": 407,
+        "amenazas": 560,
+        "total": 2087,
+        "tasa_x100k": 566.5
+      },
+      "2020": {
+        "hurto": 197,
+        "lesiones": 409,
+        "delitos_sexuales": 304,
+        "viol_intrafamiliar": 454,
+        "amenazas": 459,
+        "total": 1823,
+        "tasa_x100k": 494.8
+      },
+      "2021": {
+        "hurto": 180,
+        "lesiones": 480,
+        "delitos_sexuales": 375,
+        "viol_intrafamiliar": 488,
+        "amenazas": 613,
+        "total": 2136,
+        "tasa_x100k": 579.8
+      },
+      "2022": {
+        "hurto": 259,
+        "lesiones": 594,
+        "delitos_sexuales": 261,
+        "viol_intrafamiliar": 419,
+        "amenazas": 493,
+        "total": 2026,
+        "tasa_x100k": 549.9
+      },
+      "2023": {
+        "hurto": 229,
+        "lesiones": 689,
+        "delitos_sexuales": 352,
+        "viol_intrafamiliar": 523,
+        "amenazas": 469,
+        "total": 2262,
+        "tasa_x100k": 614
+      }
+    }
+  },
+  {
+    "codigo": "88",
+    "nombre": "San Andrés y Providencia",
+    "poblacion": 76442,
+    "años": {
+      "2019": {
+        "hurto": 69,
+        "lesiones": 392,
+        "delitos_sexuales": 82,
+        "viol_intrafamiliar": 140,
+        "amenazas": 51,
+        "total": 734,
+        "tasa_x100k": 960.2
+      },
+      "2020": {
+        "hurto": 33,
+        "lesiones": 283,
+        "delitos_sexuales": 82,
+        "viol_intrafamiliar": 147,
+        "amenazas": 94,
+        "total": 639,
+        "tasa_x100k": 835.9
+      },
+      "2021": {
+        "hurto": 32,
+        "lesiones": 355,
+        "delitos_sexuales": 89,
+        "viol_intrafamiliar": 177,
+        "amenazas": 135,
+        "total": 788,
+        "tasa_x100k": 1030.8
+      },
+      "2022": {
+        "hurto": 29,
+        "lesiones": 333,
+        "delitos_sexuales": 56,
+        "viol_intrafamiliar": 179,
+        "amenazas": 136,
+        "total": 733,
+        "tasa_x100k": 958.9
+      },
+      "2023": {
+        "hurto": 29,
+        "lesiones": 226,
+        "delitos_sexuales": 54,
+        "viol_intrafamiliar": 174,
+        "amenazas": 112,
+        "total": 595,
+        "tasa_x100k": 778.4
+      }
+    }
+  },
+  {
+    "codigo": "91",
+    "nombre": "Amazonas",
+    "poblacion": 77472,
+    "años": {
+      "2019": {
+        "hurto": 34,
+        "lesiones": 235,
+        "delitos_sexuales": 153,
+        "viol_intrafamiliar": 125,
+        "amenazas": 84,
+        "total": 631,
+        "tasa_x100k": 814.5
+      },
+      "2020": {
+        "hurto": 18,
+        "lesiones": 184,
+        "delitos_sexuales": 76,
+        "viol_intrafamiliar": 82,
+        "amenazas": 40,
+        "total": 400,
+        "tasa_x100k": 516.3
+      },
+      "2021": {
+        "hurto": 32,
+        "lesiones": 161,
+        "delitos_sexuales": 70,
+        "viol_intrafamiliar": 55,
+        "amenazas": 40,
+        "total": 358,
+        "tasa_x100k": 462.1
+      },
+      "2022": {
+        "hurto": 48,
+        "lesiones": 121,
+        "delitos_sexuales": 32,
+        "viol_intrafamiliar": 35,
+        "amenazas": 36,
+        "total": 272,
+        "tasa_x100k": 351.1
+      },
+      "2023": {
+        "hurto": 30,
+        "lesiones": 143,
+        "delitos_sexuales": 27,
+        "viol_intrafamiliar": 57,
+        "amenazas": 37,
+        "total": 294,
+        "tasa_x100k": 379.5
+      }
+    }
+  },
+  {
+    "codigo": "94",
+    "nombre": "Guainía",
+    "poblacion": 49049,
+    "años": {
+      "2019": {
+        "hurto": 4,
+        "lesiones": 95,
+        "delitos_sexuales": 67,
+        "viol_intrafamiliar": 82,
+        "amenazas": 62,
+        "total": 310,
+        "tasa_x100k": 632
+      },
+      "2020": {
+        "hurto": 5,
+        "lesiones": 68,
+        "delitos_sexuales": 35,
+        "viol_intrafamiliar": 78,
+        "amenazas": 54,
+        "total": 240,
+        "tasa_x100k": 489.3
+      },
+      "2021": {
+        "hurto": 3,
+        "lesiones": 77,
+        "delitos_sexuales": 49,
+        "viol_intrafamiliar": 82,
+        "amenazas": 31,
+        "total": 242,
+        "tasa_x100k": 493.4
+      },
+      "2022": {
+        "hurto": 4,
+        "lesiones": 126,
+        "delitos_sexuales": 46,
+        "viol_intrafamiliar": 58,
+        "amenazas": 37,
+        "total": 271,
+        "tasa_x100k": 552.5
+      },
+      "2023": {
+        "hurto": 5,
+        "lesiones": 83,
+        "delitos_sexuales": 31,
+        "viol_intrafamiliar": 91,
+        "amenazas": 29,
+        "total": 239,
+        "tasa_x100k": 487.3
+      }
+    }
+  },
+  {
+    "codigo": "95",
+    "nombre": "Guaviare",
+    "poblacion": 118688,
+    "años": {
+      "2019": {
+        "hurto": 28,
+        "lesiones": 258,
+        "delitos_sexuales": 150,
+        "viol_intrafamiliar": 131,
+        "amenazas": 189,
+        "total": 756,
+        "tasa_x100k": 637
+      },
+      "2020": {
+        "hurto": 22,
+        "lesiones": 163,
+        "delitos_sexuales": 121,
+        "viol_intrafamiliar": 160,
+        "amenazas": 177,
+        "total": 643,
+        "tasa_x100k": 541.8
+      },
+      "2021": {
+        "hurto": 37,
+        "lesiones": 211,
+        "delitos_sexuales": 130,
+        "viol_intrafamiliar": 193,
+        "amenazas": 236,
+        "total": 807,
+        "tasa_x100k": 679.9
+      },
+      "2022": {
+        "hurto": 60,
+        "lesiones": 232,
+        "delitos_sexuales": 83,
+        "viol_intrafamiliar": 179,
+        "amenazas": 265,
+        "total": 819,
+        "tasa_x100k": 690
+      },
+      "2023": {
+        "hurto": 51,
+        "lesiones": 276,
+        "delitos_sexuales": 123,
+        "viol_intrafamiliar": 231,
+        "amenazas": 287,
+        "total": 968,
+        "tasa_x100k": 815.6
+      }
+    }
+  },
+  {
+    "codigo": "97",
+    "nombre": "Vaupés",
+    "poblacion": 47711,
+    "años": {
+      "2019": {
+        "hurto": 2,
+        "lesiones": 100,
+        "delitos_sexuales": 41,
+        "viol_intrafamiliar": 80,
+        "amenazas": 7,
+        "total": 230,
+        "tasa_x100k": 482.1
+      },
+      "2020": {
+        "hurto": 1,
+        "lesiones": 83,
+        "delitos_sexuales": 23,
+        "viol_intrafamiliar": 61,
+        "amenazas": 12,
+        "total": 180,
+        "tasa_x100k": 377.3
+      },
+      "2021": {
+        "hurto": 1,
+        "lesiones": 94,
+        "delitos_sexuales": 54,
+        "viol_intrafamiliar": 97,
+        "amenazas": 16,
+        "total": 262,
+        "tasa_x100k": 549.1
+      },
+      "2022": {
+        "hurto": 3,
+        "lesiones": 105,
+        "delitos_sexuales": 24,
+        "viol_intrafamiliar": 84,
+        "amenazas": 15,
+        "total": 231,
+        "tasa_x100k": 484.2
+      },
+      "2023": {
+        "hurto": 7,
+        "lesiones": 113,
+        "delitos_sexuales": 27,
+        "viol_intrafamiliar": 66,
+        "amenazas": 12,
+        "total": 225,
+        "tasa_x100k": 471.6
+      }
+    }
+  },
+  {
+    "codigo": "99",
+    "nombre": "Vichada",
+    "poblacion": 96690,
+    "años": {
+      "2019": {
+        "hurto": 25,
+        "lesiones": 52,
+        "delitos_sexuales": 56,
+        "viol_intrafamiliar": 57,
+        "amenazas": 40,
+        "total": 230,
+        "tasa_x100k": 237.9
+      },
+      "2020": {
+        "hurto": 9,
+        "lesiones": 49,
+        "delitos_sexuales": 68,
+        "viol_intrafamiliar": 51,
+        "amenazas": 58,
+        "total": 235,
+        "tasa_x100k": 243
+      },
+      "2021": {
+        "hurto": 13,
+        "lesiones": 70,
+        "delitos_sexuales": 55,
+        "viol_intrafamiliar": 49,
+        "amenazas": 34,
+        "total": 221,
+        "tasa_x100k": 228.6
+      },
+      "2022": {
+        "hurto": 15,
+        "lesiones": 73,
+        "delitos_sexuales": 61,
+        "viol_intrafamiliar": 54,
+        "amenazas": 54,
+        "total": 257,
+        "tasa_x100k": 265.8
+      },
+      "2023": {
+        "hurto": 22,
+        "lesiones": 95,
+        "delitos_sexuales": 54,
+        "viol_intrafamiliar": 88,
+        "amenazas": 37,
+        "total": 296,
+        "tasa_x100k": 306.1
+      }
+    }
+  },
+  {
+    "codigo": "05",
+    "nombre": "Antioquia",
+    "poblacion": 6888058,
+    "años": {
+      "2019": {
+        "hurto": 9345,
+        "lesiones": 10801,
+        "delitos_sexuales": 5096,
+        "viol_intrafamiliar": 6820,
+        "amenazas": 2069,
+        "total": 34131,
+        "tasa_x100k": 495.5
+      },
+      "2020": {
+        "hurto": 7801,
+        "lesiones": 8198,
+        "delitos_sexuales": 4523,
+        "viol_intrafamiliar": 7088,
+        "amenazas": 2591,
+        "total": 30201,
+        "tasa_x100k": 438.5
+      },
+      "2021": {
+        "hurto": 9063,
+        "lesiones": 9140,
+        "delitos_sexuales": 5068,
+        "viol_intrafamiliar": 7957,
+        "amenazas": 2830,
+        "total": 34058,
+        "tasa_x100k": 494.4
+      },
+      "2022": {
+        "hurto": 10737,
+        "lesiones": 9322,
+        "delitos_sexuales": 3516,
+        "viol_intrafamiliar": 6825,
+        "amenazas": 4298,
+        "total": 34698,
+        "tasa_x100k": 503.7
+      },
+      "2023": {
+        "hurto": 11627,
+        "lesiones": 9707,
+        "delitos_sexuales": 3586,
+        "viol_intrafamiliar": 7283,
+        "amenazas": 4517,
+        "total": 36720,
+        "tasa_x100k": 533.1
+      }
+    }
+  },
+  {
+    "codigo": "08",
+    "nombre": "Atlántico",
+    "poblacion": 2754697,
+    "años": {
+      "2019": {
+        "hurto": 1976,
+        "lesiones": 3144,
+        "delitos_sexuales": 2026,
+        "viol_intrafamiliar": 1722,
+        "amenazas": 1787,
+        "total": 10655,
+        "tasa_x100k": 386.8
+      },
+      "2020": {
+        "hurto": 1669,
+        "lesiones": 2527,
+        "delitos_sexuales": 1271,
+        "viol_intrafamiliar": 1708,
+        "amenazas": 1677,
+        "total": 8852,
+        "tasa_x100k": 321.3
+      },
+      "2021": {
+        "hurto": 2870,
+        "lesiones": 3096,
+        "delitos_sexuales": 1377,
+        "viol_intrafamiliar": 2090,
+        "amenazas": 3697,
+        "total": 13130,
+        "tasa_x100k": 476.6
+      },
+      "2022": {
+        "hurto": 2775,
+        "lesiones": 3440,
+        "delitos_sexuales": 922,
+        "viol_intrafamiliar": 2133,
+        "amenazas": 2119,
+        "total": 11389,
+        "tasa_x100k": 413.4
+      },
+      "2023": {
+        "hurto": 3200,
+        "lesiones": 3495,
+        "delitos_sexuales": 891,
+        "viol_intrafamiliar": 1989,
+        "amenazas": 2402,
+        "total": 11977,
+        "tasa_x100k": 434.8
+      }
+    }
+  }
+]
