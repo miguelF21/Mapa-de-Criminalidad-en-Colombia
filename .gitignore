@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+
+# Datos crudos descargados (intermedios; los procesados sí se versionan en public/data)
+tools/raw/
+*.zip
+*.xlsx
+*.csv
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
